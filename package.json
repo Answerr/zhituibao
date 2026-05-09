@@ -1,0 +1,59 @@
+{
+  "name": "zhituibao",
+  "version": "1.0.0",
+  "description": "智推宝 - 抖音/小红书智能推广工具",
+  "main": "out/main/index.js",
+  "author": "Answerr",
+  "homepage": ".",
+  "scripts": {
+    "dev": "electron-vite dev --config electron-vite.config.ts",
+    "build": "electron-vite build --config electron-vite.config.ts",
+    "start": "electron-vite preview --config electron-vite.config.ts",
+    "build:win": "npm run build && electron-builder --win --publish never",
+    "build:mac": "npm run build && electron-builder --mac",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^3.0.0",
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@types/node": "^20.11.5",
+    "autoprefixer": "^10.4.17",
+    "electron": "30.5.1",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "2.3.0",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.1",
+    "typescript": "5.4.5",
+    "vite": "5.4.21",
+    "vue": "3.5.30",
+    "vue-tsc": "1.8.27"
+  },
+  "build": {
+    "appId": "com.zhituibao.app",
+    "productName": "智推宝",
+    "directories": { "output": "dist" },
+    "files": ["out/**/*", "resources/**/*", "skills/**/*"],
+    "asarUnpack": ["node_modules/sql.js/dist/sql-wasm.wasm"],
+    "extraResources": [
+      { "from": "skills", "to": "skills" },
+      { "from": "resources", "to": "resources" }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "智推宝"
+    }
+  }
+}
